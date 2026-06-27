@@ -1,0 +1,31 @@
+From: "PayPal Security" <security@paypa1-security.com>
+Reply-To: support@account-review.example
+To: victim@example.com
+Subject: Urgent: Verify your PayPal account password
+Date: Sat, 20 Jun 2026 10:21:00 +0000
+Message-ID: <demo-paypal-001@paypa1-security.com>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=paypa1-security.com; dkim=fail header.d=paypa1-security.com; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="PAYPAL-DEMO"
+
+--PAYPAL-DEMO
+Content-Type: text/plain; charset="utf-8"
+
+Security alert: your PayPal account has been suspended.
+Please verify your password and confirm your account immediately:
+http://paypa1-security.com/secure/login
+
+If you do not confirm within 24 hours, your account access will be restricted.
+
+--PAYPAL-DEMO
+Content-Type: text/html; charset="utf-8"
+
+<html>
+  <body>
+    <h1>PayPal Security Alert</h1>
+    <p>Your account has been suspended. Verify your password immediately.</p>
+    <a href="http://paypa1-security.com/secure/login">Confirm account</a>
+  </body>
+</html>
+
+--PAYPAL-DEMO--

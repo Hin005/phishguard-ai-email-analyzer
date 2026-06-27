@@ -1,0 +1,5 @@
+type,value,source,confidence,description
+domain,paypa1-security.com,demo-feed,high,Lookalike PayPal credential harvesting domain
+domain,microsoft-login-check.com,demo-feed,high,Fake Microsoft login domain used in training data
+domain,evil.example,demo-feed,medium,Demonstration malicious domain
+url,http://198.51.100.44/login,demo-feed,high,Raw IP credential collection page

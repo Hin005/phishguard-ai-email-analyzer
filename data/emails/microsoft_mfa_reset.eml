@@ -1,0 +1,25 @@
+From: "Microsoft 365 Team" <no-reply@microsoft-login-check.com>
+Reply-To: helpdesk@microsoft-login-check.com
+To: employee@example.com
+Subject: Microsoft MFA reset required
+Date: Sat, 20 Jun 2026 11:04:00 +0000
+Message-ID: <demo-ms-002@microsoft-login-check.com>
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=microsoft-login-check.com; dkim=softfail header.d=microsoft-login-check.com; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MS-DEMO"
+
+--MS-DEMO
+Content-Type: text/plain; charset="utf-8"
+
+Your Microsoft account requires urgent MFA verification.
+Login and confirm your password at http://198.51.100.44/login
+You may also use this backup portal: https://bit.ly/ms-reset-demo
+
+--MS-DEMO
+Content-Type: application/octet-stream; name="MFA_Reset_Guide.iso"
+Content-Disposition: attachment; filename="MFA_Reset_Guide.iso"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBhIGRlbW8gYXR0YWNobWVudC4=
+
+--MS-DEMO--

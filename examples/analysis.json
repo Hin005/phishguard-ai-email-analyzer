@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-06-27T11:41:18.684870+00:00",
+  "email_count": 3,
+  "verdict_counts": {
+    "benign": 1,
+    "malicious": 2
+  },
+  "analyses": [
+    {
+      "file": "data\\emails\\github_build_notice.eml",
+      "verdict": "benign",
+      "risk_score": 0,
+      "subject": "Build succeeded for sentinelguard-log-analyzer",
+      "sender": "GitHub <noreply@github.com>",
+      "reply_to": "",
+      "url_count": 1,
+      "attachment_count": 0,
+      "extracted_urls": [
+        {
+          "url": "https://github.com/Hin005/sentinelguard-log-analyzer/actions",
+          "domain": "github.com",
+          "scheme": "https",
+          "is_ip_host": false,
+          "is_shortener": false
+        }
+      ],
+      "signals": [],
+      "analyzed_at": "2026-06-27T11:41:18.684205+00:00"
+    },
+    {
+      "file": "data\\emails\\microsoft_mfa_reset.eml",
+      "verdict": "malicious",
+      "risk_score": 100,
+      "subject": "Microsoft MFA reset required",
+      "sender": "Microsoft 365 Team <no-reply@microsoft-login-check.com>",
+      "reply_to": "helpdesk@microsoft-login-check.com",
+      "url_count": 2,
+      "attachment_count": 1,
+      "extracted_urls": [
+        {
+          "url": "http://198.51.100.44/login",
+          "domain": "198.51.100.44",
+          "scheme": "http",
+          "is_ip_host": true,
+          "is_shortener": false
+        },
+        {
+          "url": "https://bit.ly/ms-reset-demo",
+          "domain": "bit.ly",
+          "scheme": "https",
+          "is_ip_host": false,
+          "is_shortener": true
+        }
+      ],
+      "signals": [
+        {
+          "signal_id": "MAIL-001",
+          "title": "Email authentication failure",
+          "weight": 25,
+          "severity": "high",
+          "evidence": "Authentication-Results contains failures for: DKIM, DMARC.",
+          "recommendation": "Quarantine the message and validate whether SPF, DKIM, and DMARC are correctly configured."
+        },
+        {
+          "signal_id": "MAIL-002",
+          "title": "Threat intelligence indicator matched",
+          "weight": 35,
+          "severity": "critical",
+          "evidence": "Matched known suspicious indicators: http://198.51.100.44/login.",
+          "recommendation": "Block the indicator, search mailbox telemetry for related messages, and notify affected users."
+        },
+        {
+          "signal_id": "MAIL-003",
+          "title": "URL uses raw IP address",
+          "weight": 20,
+          "severity": "high",
+          "evidence": "Found URL host using an IP address: http://198.51.100.44/login.",
+          "recommendation": "Treat raw-IP links as suspicious and inspect network logs before allowing access."
+        },
+        {
+          "signal_id": "MAIL-004",
+          "title": "URL shortener detected",
+          "weight": 12,
+          "severity": "medium",
+          "evidence": "Found shortened URL: https://bit.ly/ms-reset-demo.",
+          "recommendation": "Expand shortened links in a sandbox before opening them."
+        },
+        {
+          "signal_id": "MAIL-005",
+          "title": "Insecure HTTP link",
+          "weight": 8,
+          "severity": "low",
+          "evidence": "Found non-HTTPS link: http://198.51.100.44/login.",
+          "recommendation": "Prefer HTTPS links and verify whether the destination is legitimate."
+        },
+        {
+          "signal_id": "MAIL-007",
+          "title": "Multiple external link domains",
+          "weight": 10,
+          "severity": "medium",
+          "evidence": "Message contains links to multiple domains that differ from the sender domain.",
+          "recommendation": "Check whether the message is using redirect chains or unrelated infrastructure."
+        },
+        {
+          "signal_id": "MAIL-008",
+          "title": "Possible brand impersonation",
+          "weight": 28,
+          "severity": "high",
+          "evidence": "Message references microsoft, but uses lookalike domain microsoft-login-check.com.",
+          "recommendation": "Compare the sender and link domains with the real brand domain before user interaction."
+        },
+        {
+          "signal_id": "MAIL-009",
+          "title": "Social engineering language",
+          "weight": 10,
+          "severity": "medium",
+          "evidence": "Found urgency or credential-themed terms: account, confirm, login, mfa, password, urgent.",
+          "recommendation": "Review the message body for pressure tactics and credential-harvesting language."
+        },
+        {
+          "signal_id": "MAIL-010",
+          "title": "Risky attachment type",
+          "weight": 22,
+          "severity": "high",
+          "evidence": "Found risky attachment(s): MFA_Reset_Guide.iso.",
+          "recommendation": "Do not open the attachment on a workstation; detonate it in a malware-analysis sandbox."
+        }
+      ],
+      "analyzed_at": "2026-06-27T11:41:18.684528+00:00"
+    },
+    {
+      "file": "data\\emails\\paypal_lookalike.eml",
+      "verdict": "malicious",
+      "risk_score": 100,
+      "subject": "Urgent: Verify your PayPal account password",
+      "sender": "PayPal Security <security@paypa1-security.com>",
+      "reply_to": "support@account-review.example",
+      "url_count": 1,
+      "attachment_count": 0,
+      "extracted_urls": [
+        {
+          "url": "http://paypa1-security.com/secure/login",
+          "domain": "paypa1-security.com",
+          "scheme": "http",
+          "is_ip_host": false,
+          "is_shortener": false
+        }
+      ],
+      "signals": [
+        {
+          "signal_id": "MAIL-001",
+          "title": "Email authentication failure",
+          "weight": 25,
+          "severity": "high",
+          "evidence": "Authentication-Results contains failures for: SPF, DKIM, DMARC.",
+          "recommendation": "Quarantine the message and validate whether SPF, DKIM, and DMARC are correctly configured."
+        },
+        {
+          "signal_id": "MAIL-002",
+          "title": "Threat intelligence indicator matched",
+          "weight": 35,
+          "severity": "critical",
+          "evidence": "Matched known suspicious indicators: http://paypa1-security.com/secure/login.",
+          "recommendation": "Block the indicator, search mailbox telemetry for related messages, and notify affected users."
+        },
+        {
+          "signal_id": "MAIL-005",
+          "title": "Insecure HTTP link",
+          "weight": 8,
+          "severity": "low",
+          "evidence": "Found non-HTTPS link: http://paypa1-security.com/secure/login.",
+          "recommendation": "Prefer HTTPS links and verify whether the destination is legitimate."
+        },
+        {
+          "signal_id": "MAIL-006",
+          "title": "Reply-To domain differs from sender",
+          "weight": 18,
+          "severity": "medium",
+          "evidence": "Sender domain is paypa1-security.com, but Reply-To domain is account-review.example.",
+          "recommendation": "Verify whether the Reply-To address belongs to an approved sender workflow."
+        },
+        {
+          "signal_id": "MAIL-008",
+          "title": "Possible brand impersonation",
+          "weight": 28,
+          "severity": "high",
+          "evidence": "Message references paypal, but uses lookalike domain paypa1-security.com.",
+          "recommendation": "Compare the sender and link domains with the real brand domain before user interaction."
+        },
+        {
+          "signal_id": "MAIL-009",
+          "title": "Social engineering language",
+          "weight": 10,
+          "severity": "medium",
+          "evidence": "Found urgency or credential-themed terms: account, confirm, login, password, security alert, suspended.",
+          "recommendation": "Review the message body for pressure tactics and credential-harvesting language."
+        }
+      ],
+      "analyzed_at": "2026-06-27T11:41:18.684698+00:00"
+    }
+  ]
+}
